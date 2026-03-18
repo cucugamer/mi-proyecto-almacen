@@ -1,0 +1,28 @@
+const express = require('express');
+const app = express();
+const db = require('./db');
+
+app.use(express.json());
+
+// Endpoint para obtener Unidades de Medida
+app.get('/api/unidades', async (req, res) => {
+    try {
+        const [rows] = await db.query('SELECT * FROM unidades_medida');
+        res.json(rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Endpoint para agregar una unidad
+app.post('/api/unidades', async (req, res) => {
+    const { nombre, sigla } = req.body;
+    try {
+        await db.query('INSERT INTO unidades_medida (nombre, sigla) VALUES (?, ?)', [nombre, sigla]);
+        res.status(201).send('Unidad agregada');
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+module.exports = app;
