@@ -1,28 +1,40 @@
-const express = require('express');
-const app = express();
-const db = require('./db');
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Almacén - César</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
 
-app.use(express.json());
+    <nav>
+        <h2><i class="fas fa-warehouse"></i> Almacén</h2>
+        <hr>
+        
+        <p><strong>CATÁLOGOS</strong></p>
+        <ul>
+            <li onclick="navegar('conceptos')"><i class="fas fa-tags"></i> Conceptos</li>
+            <li onclick="navegar('destinos')"><i class="fas fa-map-marker-alt"></i> Destinos</li>
+            <li onclick="navegar('productos')"><i class="fas fa-boxes"></i> Productos</li>
+            <li onclick="navegar('unidades')"><i class="fas fa-ruler"></i> Unidades de Medida</li>
+        </ul>
 
-// Endpoint para obtener Unidades de Medida
-app.get('/api/unidades', async (req, res) => {
-    try {
-        const [rows] = await db.query('SELECT * FROM unidades_medida');
-        res.json(rows);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
+        <p><strong>DOCUMENTOS</strong></p>
+        <ul>
+            <li onclick="navegar('entradas')"><i class="fas fa-sign-in-alt"></i> Entradas</li>
+            <li onclick="navegar('salidas')"><i class="fas fa-sign-out-alt"></i> Salidas</li>
+        </ul>
+    </nav>
 
-// Endpoint para agregar una unidad
-app.post('/api/unidades', async (req, res) => {
-    const { nombre, sigla } = req.body;
-    try {
-        await db.query('INSERT INTO unidades_medida (nombre, sigla) VALUES (?, ?)', [nombre, sigla]);
-        res.status(201).send('Unidad agregada');
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
+    <main id="main-content">
+        <div class="card">
+            <h1>Bienvenido, César</h1>
+            <p>Selecciona una opción del menú para gestionar el almacén.</p>
+        </div>
+    </main>
 
-module.exports = app;
+    <script src="script.js"></script>
+</body>
+</html>
