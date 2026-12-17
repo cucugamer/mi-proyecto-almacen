@@ -188,7 +188,4 @@ El proyecto está orientado a fines escolares y se encuentra en desarrollo. Punt
 ## 👤 Autor
 
 **cucugamer** — [GitHub](https://github.com/cucugamer)
-
-## 📄 Licencia
-
-Este proyecto no cuenta con una licencia definida. Si deseas compartirlo, agrega un archivo `LICENSE` con la licencia que prefieras (por ejemplo, MIT).
+emplo, MIT).
